@@ -11,7 +11,7 @@ fi
 source /usr/local/share/chruby/chruby.sh
 source /usr/local/share/chruby/auto.sh
 
-chruby ruby-2.3.0
+chruby ruby-2.4.9
 
 if [[ $TERM = "linux" ]]; then
   unicode_start
@@ -33,3 +33,8 @@ export LESS="-RX"
 
 # Add env.sh
 . ~/.env.sh
+
+export MUNI_HOME_SSH=$HOME/.ssh
+export HOST_UID=$(id -u)
+export HOST_GID=$(id -g)
+export LIBRARY_PATH=$LIBRARY_PATH:/usr/local/opt/openssl/lib/

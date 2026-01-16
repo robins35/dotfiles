@@ -6,6 +6,8 @@ set expandtab
 
 set ff=unix
 
+set re=0
+
 " Whitespace
 set list
 set listchars=nbsp:¬,tab:»·,trail:˷
@@ -45,6 +47,10 @@ let g:airline#extensions#tabline#left_sep = ' '
 let g:airline#extensions#tabline#left_alt_sep = '|'
 let g:airline_theme='powerlineish'
 let g:airline_theme='dark'
+let g:airline_left_sep = '⮀'
+let g:airline_left_alt_sep = '⮁'
+let g:airline_right_sep = '⮂'
+let g:airline_right_alt_sep = '⮃'
 
 let g:NERDTreeShowHidden=1
 let g:airline_powerline_fonts=1
@@ -77,6 +83,9 @@ let g:rails_projections = {
   \ "spec/features/*_spec.rb": {
   \    "command": "feature"
   \ },
+  \ "spec/*_spec.rb": {
+  \    "command": "spec"
+  \ },
   \ "features/pages/*_page.rb": {
   \    "command": "page"
   \ },
@@ -86,7 +95,22 @@ let g:rails_projections = {
   \ "spec/support/*.rb": {
   \    "command": "support"
   \ },
-  \ "spec/factories/*_factory.rb": {
+  \ "spec/factories/*.rb": {
   \    "command": "factory",
   \    "template": "FactoryGirl.define do\n  \nend"
   \ }}
+
+" Set specific linters
+let g:ale_linters = {
+\   'javascript': ['eslint'],
+\   'ruby': ['rubocop'],
+\}
+
+" Only run linters named in ale_linters settings.
+let g:ale_linters_explicit = 1
+
+let g:airline#extensions#ale#enabled = 1
+let g:ale_sign_column_always = 1
+
+" Disable ALE auto highlights
+let g:ale_set_highlights = 0 

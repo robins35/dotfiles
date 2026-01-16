@@ -8,12 +8,14 @@
   c = commit
   co = checkout
   cp = cherry-pick
+  cpc = cherry-pick --continue
   fo = fetch origin
   fa = fetch --all
   d = diff
   dc = diff --cached
   lg = log --graph --oneline --decorate --color --all
   lol = log --graph --oneline --decorate --color --all
+  plg = log --first-parent --oneline --merges
   me = merge
   p = pull
   pr = pull --rebase
